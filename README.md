@@ -40,7 +40,7 @@ Al publicar una Release en GitHub, el workflow `Build and publish desktop releas
 - Windows x64: instalador `.exe` NSIS, con opción para elegir la carpeta de instalación.
 - Linux x64: ejecutable portable `.AppImage`.
 
-Los ficheros quedan adjuntos a la Release para descargarlos desde la página **Releases** del repositorio. Mantén la versión de `package.json` alineada con la etiqueta de la Release (por ejemplo, `0.1.0` y `v0.1.0`).
+Los ficheros quedan adjuntos a la Release para descargarlos desde la página **Releases** del repositorio. El workflow toma la versión de la etiqueta publicada (por ejemplo, `v1.2.3` genera instaladores `1.2.3`), por lo que no es necesario actualizar manualmente `package.json` para cada Release.
 
 El workflow `Windows installer` sigue disponible para validar cambios en `main`, pull requests o lanzarlo manualmente desde **Actions**; su artefacto temporal se conserva durante 30 días. `better-sqlite3` se incluye como dependencia de producción para que Electron tenga acceso a SQLite en la aplicación instalada.
 
