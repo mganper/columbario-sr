@@ -1,0 +1,14 @@
+overrides:
+  node-abi: 4.43.0
+
+allowBuilds:
+  '@parcel/watcher': true
+  better-sqlite3: true
+  electron: true
+  electron-winstaller: true
+  esbuild: true
+  lmdb: true
+  msgpackr-extract: true
+
+minimumReleaseAgeExclude:
+  - electron@45.7.0

@@ -1,0 +1,33 @@
+# Miscellaneous
+*.log
+*.pyc
+*.swp
+.DS_Store
+
+# IntelliJ related
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Angular / Node / Electron
+node_modules/
+dist/
+out-tsc/
+.angular/
+electron/out/
+build/
+
+# Test
+coverage/
+
+# Local secrets and database files
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3
+
+# Packaged application output
+release/

@@ -1,0 +1,92 @@
+name: Build and publish desktop releases
+
+on:
+  release:
+    types:
+      - published
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: Build ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: macOS Apple Silicon
+            id: macos-arm64
+            runner: macos-latest
+            args: --mac dmg --arm64
+            asset: release/*.dmg
+          - name: macOS Intel
+            id: macos-x64
+            runner: macos-15-intel
+            args: --mac dmg --x64
+            asset: release/*.dmg
+          - name: Windows x64
+            id: windows-x64
+            runner: windows-latest
+            args: --win nsis --x64
+            asset: release/*.exe
+          - name: Linux x64
+            id: linux-x64
+            runner: ubuntu-latest
+            args: --linux AppImage --x64
+            asset: release/*.AppImage
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Angular renderer
+        run: pnpm run build
+
+      - name: Package application
+        run: pnpm run make -- ${{ matrix.args }}
+
+      - name: Upload package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.id }}
+          path: ${{ matrix.asset }}
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    name: Attach packages to GitHub Release
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download platform packages
+        uses: actions/download-artifact@v4
+        with:
+          pattern: release-*
+          path: release-assets
+          merge-multiple: true
+
+      - name: Upload packages to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release-assets/*
+          fail_on_unmatched_files: true

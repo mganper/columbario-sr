@@ -1,0 +1,85 @@
+/* Fuentes */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+@import 'tailwindcss';
+@source '.';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-cofrade-primary: #2e7d32;
+  --color-cofrade-secondary: #a5d6a7;
+  --font-roboto: 'Roboto', sans-serif;
+  --width-68: 17rem;
+}
+
+:root[data-accent='blue'] {
+  --color-cofrade-primary: #1d4ed8;
+  --color-cofrade-secondary: #93c5fd;
+}
+
+:root[data-accent='burgundy'] {
+  --color-cofrade-primary: #7f1d1d;
+  --color-cofrade-secondary: #fca5a5;
+}
+
+/* Global styles */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+}
+
+/* Regiones arrastrables de la ventana (barra de título personalizada) */
+.drag-region {
+  -webkit-app-region: drag;
+}
+
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Animaciones reutilizables */
+.animate-fade-in-down {
+  animation: fadeInDown 0.2s ease-out forwards;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.2s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}

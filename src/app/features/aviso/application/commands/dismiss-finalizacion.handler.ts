@@ -1,0 +1,11 @@
+import { inject, Injectable } from '@angular/core';
+import { FINALIZACION_REPOSITORY } from '../finalizacion.repository.token';
+
+@Injectable()
+export class DismissFinalizacionHandler {
+  private readonly repository = inject(FINALIZACION_REPOSITORY);
+
+  async execute(id: string): Promise<void> {
+    await this.repository.dismiss(id);
+  }
+}
