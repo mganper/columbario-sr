@@ -40,6 +40,10 @@ body {
   -webkit-app-region: no-drag;
 }
 
+.titlebar-safe-area {
+  padding-right: calc(2rem + max(0px, 100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, 100vw)));
+}
+
 /* Animaciones reutilizables */
 .animate-fade-in-down {
   animation: fadeInDown 0.2s ease-out forwards;

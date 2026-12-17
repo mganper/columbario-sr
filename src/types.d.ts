@@ -31,6 +31,7 @@ export interface ColumbarioApi {
   execute: (sql: string, params: readonly SqlParam[]) => Promise<DbWriteResult>;
   exportBackup: () => Promise<BackupOperationResult>;
   restoreBackup: () => Promise<BackupOperationResult>;
+  setTitleBarTheme: (isDark: boolean) => void;
 }
 
 declare global {
