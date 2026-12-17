@@ -18,7 +18,7 @@ import { AvisoListViewModel } from '../../features/aviso/presentation/viewmodels
 
       <div class="flex-1 flex flex-col min-w-0">
         <header
-          class="h-20 flex items-center px-8 justify-between shrink-0 drag-region bg-[#F3F6FC] dark:bg-slate-900 transition-colors duration-300"
+          class="h-20 flex items-center px-8 justify-between shrink-0 drag-region titlebar-safe-area bg-[#F3F6FC] dark:bg-slate-900 transition-colors duration-300"
         >
           <h2 class="text-2xl font-normal text-gray-700 dark:text-gray-100">
             {{ layoutService.title() }}
