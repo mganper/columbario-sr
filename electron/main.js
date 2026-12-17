@@ -6,6 +6,18 @@ const Database = require('better-sqlite3');
 let db = null;
 let mainWindow = null;
 let databasePath = null;
+const titleBarThemes = {
+  light: { color: '#F3F6FC', symbolColor: '#4B5563', height: 40 },
+  dark: { color: '#0F172A', symbolColor: '#CBD5E1', height: 40 },
+};
+
+ipcMain.on('window:set-theme', (_event, isDark) => {
+  if (typeof isDark !== 'boolean' || process.platform === 'darwin' || !mainWindow || mainWindow.isDestroyed()) {
+    return;
+  }
+
+  mainWindow.setTitleBarOverlay(titleBarThemes[isDark ? 'dark' : 'light']);
+});
 
 function openDatabase() {
   databasePath = path.join(app.getPath('userData'), 'columbario-sr.db');
@@ -224,11 +236,7 @@ function createWindow() {
     titleBarOverlay:
       process.platform === 'darwin'
         ? false
-        : {
-            color: '#F3F6FC',
-            symbolColor: '#4B5563',
-            height: 40,
-          },
+        : titleBarThemes.light,
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,

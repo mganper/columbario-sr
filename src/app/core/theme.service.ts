@@ -30,5 +30,6 @@ export class ThemeService {
       this.currentTheme === 'dark' ||
       (this.currentTheme === 'system' && (this.systemTheme?.matches ?? false));
     this.document.documentElement.classList.toggle('dark', isDark);
+    this.document.defaultView?.columbarioApi?.setTitleBarTheme(isDark);
   }
 }
